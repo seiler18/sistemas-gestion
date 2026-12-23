@@ -16,8 +16,9 @@ export const hero = {
     'Casi todo lo que decide una certificación es documental: si la evidencia está estructurada y se encuentra, o si está repartida en carpetas que nadie sabe abrir. Levanto esa estructura —en SharePoint, Drive, Dropbox o donde ya trabajen— y la integro con el resto del sistema.',
 
   acciones: [
+    // La agenda vive en el hub; `motivo=iso` la abre con el motivo elegido.
+    { label: 'Agendar 20 minutos', href: 'https://seiler18.github.io/?motivo=iso#agenda', icon: 'fa-solid fa-calendar-check', externo: true },
     { label: 'Ver servicios', href: '#servicios', icon: 'fa-solid fa-arrow-down' },
-    { label: 'Escríbeme', href: '#contacto', icon: 'fa-solid fa-paper-plane' },
   ],
 
   cinta: [
