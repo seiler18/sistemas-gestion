@@ -9,7 +9,7 @@
 const AGENDA = 'https://seiler18.github.io/?motivo=iso#agenda'
 
 export const site = {
-  lamina: 'iso',
+  sitio: 'iso',
   base: '/sistemas-gestion/', // la misma de vite.config.js; lo comprueba `npm run check`
   url: 'https://seiler18.github.io/sistemas-gestion/',
   nombre: 'Sistemas de gestión ISO | Jesús Seiler',
@@ -34,10 +34,6 @@ export const site = {
     { label: 'WhatsApp', href: 'https://wa.me/56953292612', icono: 'whatsapp' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ichbinseiler/', icono: 'linkedin' },
     { label: 'GitHub', href: 'https://github.com/seiler18', icono: 'github' },
-  ],
-  cajetin: [
-    ['Obra', 'Sistemas de gestión'],
-    ['Ubicación', 'Puerto Montt, Chile'],
   ],
 
   imagen: { src: '/assets/img/og.jpg', alt: 'Sistemas de gestión ISO: seis normas sobre un mismo cimiento' },
