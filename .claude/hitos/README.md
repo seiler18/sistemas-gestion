@@ -18,6 +18,7 @@ No se duplica información entre ellos. Para añadir un hito, ver la skill
 
 | # | Fecha | Título | Estado |
 |---|---|---|---|
+| [0007](0007-la-planta-de-seis-normas.md) | 2026-12-25 | Rediseño: integrador, páginas por norma y ediciones 2026 | completado (falta el visto bueno visual) |
 | [0006](0006-boton-de-agenda-en-la-portada.md) | 2026-12-23 | La portada enlaza a la agenda del hub | completado |
 | [0005](0005-recursos-abiertos-enlaza-al-toolkit.md) | 2026-11-04 | «Recursos abiertos» enlaza al iso-toolkit | completado |
 | [0004](0004-ondas-y-diapositivas-en-escritorio.md) | 2026-10-04 | Ondas en la portada y diapositivas en escritorio | completado |

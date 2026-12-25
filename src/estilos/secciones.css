@@ -1,0 +1,418 @@
+/* ============================================================
+   MÉTODO, NORMAS, RECURSOS Y QUIÉN SOY
+   ============================================================ */
+
+/* ----------------------- MÉTODO ----------------------- */
+
+.fases {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.6vw, 1.35rem);
+  counter-reset: fase;
+}
+
+.fase {
+  counter-increment: fase;
+}
+
+.fase h3::before {
+  content: counter(fase) '. ';
+  color: var(--acento);
+}
+
+.limites {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 2rem);
+  margin-top: clamp(1.1rem, 2.4vw, 1.75rem);
+  padding-top: clamp(1.1rem, 2.4vw, 1.75rem);
+  border-top: 1px solid var(--linea-fuerte);
+}
+
+.limites li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  font-size: var(--txt-ui);
+}
+
+.limites .icono {
+  width: var(--icono-grande);
+  height: var(--icono-grande);
+  color: var(--acento);
+}
+
+/* ----------------------- NORMAS ----------------------- */
+
+.normas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.6vw, 1.35rem);
+}
+
+.norma {
+  gap: 0.55rem;
+}
+
+.norma h3 {
+  font-size: var(--txt-cifra);
+  font-stretch: 100%;
+  font-weight: 700;
+  letter-spacing: var(--tracking-titular);
+  line-height: 1.05;
+}
+
+.ficha .norma-tema {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--fuente-rotulo);
+  letter-spacing: var(--tracking-rotulo);
+  color: var(--acento);
+  min-height: 1.875rem; /* el alto de la etiqueta, la lleve o no */
+}
+
+.norma-tema .icono {
+  width: var(--icono-grande);
+  height: var(--icono-grande);
+}
+
+.norma-tema .etiqueta {
+  margin-left: auto;
+  font-family: var(--fuente);
+  font-style: normal;
+  letter-spacing: 0;
+  color: var(--texto-fuerte);
+  border-color: var(--acento-vivo);
+}
+
+.norma-huella {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-size: var(--txt-micro);
+}
+
+.norma-huella b {
+  color: var(--texto-fuerte);
+}
+
+.huella {
+  width: 100%;
+  height: auto;
+}
+
+.huella path {
+  fill: var(--acento-vivo);
+  transform-origin: 0 100%;
+  transition: transform var(--lento) var(--curva-salida) var(--medio);
+}
+
+.huella .huella-secciones {
+  fill: color-mix(in oklab, var(--acento-vivo) 48%, var(--surface));
+  transition-delay: calc(var(--medio) + var(--escalonado) * 2);
+}
+
+.huella .huella-aparte {
+  fill: color-mix(in oklab, var(--plano-calido) 82%, var(--aviso));
+  transition-delay: calc(var(--medio) + var(--escalonado) * 4);
+}
+
+.huella .huella-fuera {
+  fill: var(--linea);
+}
+
+.con-js [data-anim]:not(.visto) .huella path:not(.huella-fuera) {
+  transform: scaleY(0);
+}
+
+/* ----------------------- RECURSOS ----------------------- */
+
+.recursos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(0.9rem, 1.6vw, 1.35rem);
+}
+
+.recurso-plazos {
+  display: grid;
+  align-content: space-between;
+  gap: 1.75rem;
+  padding: clamp(1.25rem, 2.6vw, 2.25rem);
+  border-radius: var(--radio);
+}
+
+.recurso-plazos h3 {
+  font-size: var(--txt-t3);
+}
+
+.recurso-plazos > div:first-child p {
+  margin-top: 0.4rem;
+  color: var(--texto-tenue);
+}
+
+.recursos-otros {
+  display: grid;
+  gap: clamp(0.9rem, 1.6vw, 1.35rem);
+}
+
+.recurso {
+  grid-template-rows: none;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+}
+
+.recurso .puerta-dibujo {
+  display: grid;
+  align-items: center;
+}
+
+/* Hasta cuándo sirve: la barra llena es lo que dura el cambio, con lo ya
+   transcurrido atenuado. */
+.plazos {
+  position: relative;
+}
+
+.plazos ul {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.plazo {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.plazo p + p {
+  margin: 0;
+}
+
+.plazo-norma {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.plazo-norma strong {
+  font-size: var(--txt-t4);
+}
+
+.plazo-norma span,
+.plazo-fecha {
+  font-size: var(--txt-ui);
+  color: var(--texto-tenue);
+}
+
+.plazo-norma span {
+  color: var(--plano-acento);
+  font-weight: 620;
+}
+
+.plazo-barra {
+  position: relative;
+  height: 1.1rem;
+  background: var(--plano-hondo);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio-sm);
+  overflow: hidden;
+}
+
+.plazo-barra i {
+  position: absolute;
+  inset: 0 calc(100% - var(--hasta)) 0 var(--desde);
+  background: var(--plano-acento);
+  transform-origin: left;
+  transition: transform calc(var(--trazo) * 1.4) var(--curva-salida) var(--medio);
+}
+
+.plazo-barra::after {
+  content: '';
+  position: absolute;
+  inset: 0 calc(100% - var(--hoy)) 0 0;
+  z-index: 1;
+  background: color-mix(in srgb, var(--plano-hondo) 62%, transparent);
+  border-right: 2px solid #fff;
+}
+
+.con-js .plazos:not(.visto) .plazo-barra i {
+  transform: scaleX(0);
+}
+
+.plazos-regla {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 1rem;
+  padding-block: 0.4rem 1.35rem;
+  font-family: var(--fuente-rotulo);
+  font-size: var(--txt-micro);
+  letter-spacing: var(--tracking-rotulo);
+  color: var(--texto-tenue);
+  border-top: 1px solid var(--linea-fuerte);
+}
+
+.plazos-regla span {
+  position: relative;
+  padding-left: 0.4rem;
+}
+
+.plazos-regla span::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -0.7rem;
+  width: 1px;
+  height: 0.6rem;
+  background: var(--linea-fuerte);
+}
+
+.plazos-regla b {
+  position: absolute;
+  left: var(--hoy);
+  bottom: 0;
+  font-weight: 400;
+  color: #fff;
+  transform: translateX(-50%);
+}
+
+/* Baja del eje a «hoy» por el hueco entre dos años. */
+.plazos-regla b::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 2px;
+  height: 1.45rem;
+  background: #fff;
+}
+
+/* ----------------------- QUIÉN SOY ----------------------- */
+
+.quien {
+  display: grid;
+  grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  max-width: 66rem;
+  margin-inline: auto;
+}
+
+.quien .detalle {
+  align-content: center;
+  width: 100%;
+  padding: 2.25rem 1.5rem;
+  border-radius: var(--radio);
+}
+
+.quien .detalle-foto {
+  width: min(15rem, 100%);
+}
+
+.quien-texto {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+}
+
+.quien-texto p + p {
+  margin: 0;
+}
+
+.quien-texto h3 {
+  margin-top: 0.5rem;
+  font-size: var(--txt-t4);
+}
+
+.cursos {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  column-gap: 1.5rem;
+  border-top: 1px solid var(--linea-fuerte);
+}
+
+.cursos li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding-block: 0.55rem;
+  font-size: var(--txt-ui);
+  border-bottom: 1px solid var(--linea);
+}
+
+.cursos small {
+  justify-self: end;
+  font-size: var(--txt-micro);
+  color: var(--texto-tenue);
+}
+
+/* ----------------------- PANTALLAS ----------------------- */
+
+@media (max-width: 991.98px) {
+  .fases,
+  .normas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .limites,
+  .recursos,
+  .quien {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quien {
+    max-width: 40rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .fases,
+  .normas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* El dibujo al lado del texto: cuatro fichas altas eran cuatro pantallas. */
+  .fase {
+    grid-template-rows: none;
+    grid-template-columns: 8rem minmax(0, 1fr);
+  }
+
+  .fase .puerta-dibujo {
+    display: grid;
+    align-items: center;
+    padding: 0.4rem;
+  }
+
+  .fase .puerta-dibujo svg {
+    height: auto;
+  }
+
+  .recurso {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cursos {
+    grid-template-columns: 1fr auto;
+  }
+
+  .cursos strong {
+    grid-column: 1 / -1;
+  }
+
+  .recurso-plazos .btn,
+  .quien-texto .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* La barra ES el dato: se imprime aunque el navegador quite los fondos. */
+@media print {
+  .plazo-barra,
+  .plazo-barra * {
+    print-color-adjust: exact;
+  }
+
+  .con-js .plazos .plazo-barra i {
+    transform: none !important;
+  }
+}

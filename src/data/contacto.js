@@ -1,45 +1,29 @@
 /* ============================================================
-   CONTACTO — destinos del formulario
+   CONTACTO
 
-   NUNCA pongas aquí una clave de API. Esto se compila a un .js que sirve
-   GitHub Pages en claro: cualquiera lo lee con «ver código fuente». Por eso
-   el formulario usa FormSubmit, que no necesita credenciales.
-
-   PRIMERA VEZ: FormSubmit exige confirmar el buzón. Manda un envío de
-   prueba desde el sitio publicado y acepta el correo que llega. Hasta que se
-   confirme, el formulario responde «pendiente de confirmación» — y eso es lo
-   que se le enseña al visitante, en vez de un «enviado» que sería mentira.
-
-   Los MOTIVOS no son genéricos a propósito: salen en el asunto del correo, y
-   con estos cuatro se sabe de qué va el mensaje sin abrirlo. El cuarto
-   («Todavía no sé qué necesito») está para que escriba quien no conoce el
-   vocabulario del rubro — que es la mitad de los que llegan.
+   NUNCA va aquí una clave: esto se publica en claro. El formulario usa
+   FormSubmit, que no necesita credenciales. Los motivos salen en el asunto del
+   correo, y los servicios enlazan aquí con uno ya elegido (`motivo`).
    ============================================================ */
 
 export const contacto = {
-  eyebrow: 'Primer contacto',
-  titulo: 'Contacto',
-  subtitulo:
-    'La primera conversación no se cobra. Cuénteme qué le están pidiendo y le digo con franqueza si puedo ayudar.',
-
+  rotulo: 'Primera conversación sin costo',
+  titulo: 'Cuénteme qué le piden',
   correo: 'ichbinseiler@gmail.com',
   whatsapp: '56953292612',
-
   motivos: [
-    'Nos piden certificarnos y no sabemos por dónde partir',
-    'Ya tenemos una norma y queremos otra',
-    'Necesitamos un diagnóstico de brechas',
+    'Un diagnóstico de brechas',
+    'Ordenar la documentación',
+    'Integrar otra norma',
+    'Preparar una auditoría',
+    'Pasar a la edición 2026',
+    'Automatizar registros o indicadores',
     'Todavía no sé qué necesito',
   ],
-
   canales: [
-    { label: 'Correo', valor: 'ichbinseiler@gmail.com', href: 'mailto:ichbinseiler@gmail.com', icon: 'fa-solid fa-envelope' },
-    { label: 'Dónde estoy', valor: 'Puerto Montt, Chile · trabajo a distancia', href: null, icon: 'fa-solid fa-location-dot' },
+    { icono: 'mail', nombre: 'Correo', valor: 'ichbinseiler@gmail.com', href: 'mailto:ichbinseiler@gmail.com' },
+    { icono: 'whatsapp', nombre: 'WhatsApp', valor: '+56 9 5329 2612', href: 'https://wa.me/56953292612' },
+    { icono: 'calendar-check', nombre: 'Agenda', valor: 'Elegir día y hora', href: 'https://seiler18.github.io/?motivo=iso#agenda' },
+    { icono: 'map-pin', nombre: 'Dónde estoy', valor: 'Puerto Montt, Chile. Trabajo a distancia' },
   ],
 }
-
-export const endpointCorreo = `https://formsubmit.co/ajax/${contacto.correo}`
-
-export const enlaceWhatsapp = contacto.whatsapp
-  ? `https://wa.me/${contacto.whatsapp}`
-  : ''

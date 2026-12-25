@@ -1,157 +1,88 @@
-# Jesús Seiler — sitio web
+# Jesús Seiler — sistemas de gestión ISO
 
-<!-- Al materializar la plantilla este archivo se renombra a CLAUDE.md
-     (ver plantilla/_MARCADORES.md). -->
-
-Sitio de una sola página desplegado en GitHub Pages.
+El sitio de servicios ISO: qué hace Jesús, con qué normas, y material abierto.
 Producción: <https://seiler18.github.io/sistemas-gestion/>
 
-Generado con **WebMaker** (`../WebMaker/`). Este archivo describe **el estado
-actual y cómo se trabaja aquí**. No lleva historial: eso vive en
-`.claude/hitos/`.
+Describe **cómo se trabaja hoy**. La historia está en `.claude/hitos/`.
+
+Va de la mano de `../seiler18.github.io` (el hub) y `../Curriculo`: comparten
+núcleo, aspecto y dominio. El núcleo se cambia en el hub, nunca aquí.
 
 ## Parte de la línea ISO
 
-Este sitio es la **vitrina** de una línea de negocio de tres repos:
-
 | Repo | Qué aporta aquí |
 |---|---|
-| `../organizador-iso` (privado) | qué se vende y a cuánto (`productos/catalogo.md`), el tono B2B y `contexto/limites_legales.md` |
-| `../iso-toolkit` (público) | el material abierto: <https://github.com/seiler18/iso-toolkit>; el sitio puede enlazarlo |
-
-Antes de publicar un texto sobre servicios, pasa por los límites legales de
-`organizador-iso`: nada de «certificamos», ni logos de ISO, ni nada de
-terceros. Si cambia un producto o un precio, cambia allá y aquí.
+| `../organizador-iso` (privado) | qué se vende, el tono y `contexto/limites_legales.md` |
+| `../iso-toolkit` (público) | el catálogo de normas: `npm run catalogo` lo trae a `src/data/catalogo.js` |
 
 ## Dónde está cada cosa
 
 | Necesitas… | Ve a |
 |---|---|
-| Cambiar un texto, un dato, una tarjeta | `src/data/` — y la skill `editar-contenido` |
-| Añadir o quitar una sección | skill `agregar-seccion` |
+| Entender la arquitectura, las piezas y las reglas | `src/nucleo/LEEME.md` |
+| Cambiar un texto o un dato | `src/data/` — skill `editar-contenido` |
+| Agregar una sección o una página | skill `agregar-seccion` |
+| Publicar | skill `desplegar` |
 | Revisar el acabado antes de entregar | skill `revisar-acabado` |
-| Publicar los cambios | skill `desplegar` |
-| Saber qué se hizo antes y por qué | `.claude/hitos/` (empieza por su `README.md`) |
-| Qué pidió el cliente y qué quedó fuera | `briefing.md` |
-| Entender por qué el sitio está hecho así | `../WebMaker/referencia/arquitectura.md` |
-| Errores ya cometidos | `../WebMaker/referencia/trampas.md` |
-| Qué hace que un sitio se lea como caro | `../WebMaker/referencia/acabado.md` |
+| Saber qué se hizo y por qué | `.claude/hitos/` |
 
-**Antes de una tarea, comprueba si hay una skill que la cubra.** Al terminar
-algo con sustancia, registra el hito (skill `registrar-hito`).
+**Antes de una tarea, mira si hay una skill que la cubra.** Al terminar algo
+con sustancia, registra el hito (skill `registrar-hito`).
 
-## Stack
+## Qué tiene
 
-- **Build:** Vite 8 (`vite.config.js` → `base: '/sistemas-gestion/'`)
-- **Frontend:** HTML/CSS/JS vanilla. Sin framework, sin jQuery. Los
-  componentes son funciones que devuelven strings de HTML.
-- **Efectos:** ondas en canvas 2D en la portada (`src/lib/fondo-waves.js`) y
-  efectos de interacción (`src/lib/efectos.js`, `proceso.js`,
-  `src/styles/efectos.css`). Los dos primeros, adaptados de React Bits (MIT +
-  Commons Clause: se usan aquí, **no se redistribuyen**). Tono sobrio: sin
-  chispas ni título por palabras (el nombre lleva degradado recortado al
-  texto). Todo se apaga con `prefers-reduced-motion`.
-- **Diapositivas en escritorio (≥ 992px):** cada sección es una diapositiva
-  horizontal con su propia transición (`src/lib/diapositivas.js`,
-  `src/styles/diapositivas.css`). `<main>` es fijo y cada diapositiva hace
-  su propio scroll; se navega con el menú, la píldora inferior, el teclado,
-  la rueda (agrupada en gestos) o deslizando en tablet. En el celular el
-  sitio sigue siendo la página vertical. Una sección nueva, hija de `<main>`
-  con `id`, es una diapositiva más sin tocar nada.
-- **Tema claro / oscuro:** claro por defecto, oscuro a elección con el botón
-  luna/sol de la barra (`src/lib/tema.js`). Los dos temas viven en
-  `src/styles/tokens.css` (`:root` y `:root[data-tema="oscuro"]`); un color
-  nuevo que no salga de `color-mix()` necesita su pareja en el oscuro.
-  `public/tema-inicial.js` aplica el tema guardado antes de pintar. La clave
-  `seiler18:tema` la comparten el hub, sistemas-gestion y el Curriculo (mismo
-  origen): la paleta «Acero» es la misma en los tres.
-- **Iconos:** Font Awesome 6 por CDN (prefijos `fa-solid` / `fa-brands`)
-- **Tipografía:** Google Fonts
-- **Deploy:** GitHub Actions → rama `gh-pages` → GitHub Pages
-- **Node:** ≥ 20.19
+| Ruta | De dónde sale |
+|---|---|
+| `/` | `src/componentes/`: portada, servicios, método, normas, recursos, quién, contacto |
+| `/normas/<norma>/` | `src/paginas/norma.js` + `src/data/{normas,catalogo}.js` |
+| `/correspondencia/` | la matriz de las seis normas, desde `catalogo.js` |
+| `/guias/<guia>/` | `src/data/guias.js` y `src/data/transicion.js` |
+| `/servicios/estructura-documental/` | `src/data/estructura.js` |
+| `/404.html` | `src/paginas/perdida.js` |
 
-## Comandos
+- **El integrador de la portada** cuenta los temas que se comparten entre las
+  normas elegidas. Las cifras salen de `catalogo.js`; ninguna va escrita.
+- **Las fechas de la transición 2026** están en `src/data/transicion.js`, cada
+  una con su fuente. Los plazos que faltan se calculan al construir y otra vez
+  en el navegador.
 
-```bash
-npm run dev      # http://localhost:5173/sistemas-gestion/
-npm run check    # integridad (rutas, ids, marcadores, base, anclas) + acabado
-                 # (colores, tamaños y duraciones literales, alt, animaciones)
-npm run build    # check + vite build + copy-assets
-npm run preview  # sirve dist/ — único modo que reproduce rutas de producción
-```
+## Reglas propias
 
-## Cómo funciona
+1. **Nada de «certifico», «garantizado», «acreditado», «avalado» ni «sello».**
+   El único título es «auditor interno». Se dice «preparación para la
+   certificación» y «acompañamiento hasta la auditoría de certificación».
+2. **Sin texto copiado de una norma.** Se cita número y título de cláusula y se
+   explica con palabras propias. Sin logos de ISO, INN ni organismos.
+3. **Aquí no se nombra al empleador de Jesús**, ni sus clientes, hallazgos o
+   certificaciones.
+4. **Antes de publicar un texto ISO, la skill `chequeo-legal`** de
+   `../organizador-iso`. Ante la duda, no se publica.
+5. **El descargo (`src/data/legal.js`) va a la vista en el pie** de todas las
+   páginas.
+6. **No se publican precios ni servicios nuevos** sin leer antes
+   `../EmpresaMaker/RUTA.md`.
+7. **`src/data/catalogo.js` no se edita:** se corrige en `iso-toolkit` y se
+   vuelve a traer.
+8. **Los ids de sección y las rutas publicadas no cambian:** `inicio`,
+   `servicios`, `metodo`, `normas`, `recursos`, `quien`, `contacto`.
+9. **Los documentos del cliente van en `tools/`**, fuera de git.
 
-**`src/site-map.js` es la fuente de verdad de la navegación.** De ahí salen a
-la vez el orden de las secciones en el DOM, los enlaces del menú, el
-scroll-spy y el verificador. Añadir una sección es añadir una fila.
+## Publicar
 
-`src/main.js` importa los estilos (en orden), recorre el mapa concatenando el
-HTML de cada sección y lo inyecta en `#app`. Después engancha la conducta.
+`git push origin main` → Actions construye y publica en unos dos minutos. Son
+dos jobs: el que construye no puede escribir y el que publica no ejecuta código
+del repo. No se vuelven a juntar.
 
-Los componentes son **funciones puras**: no tocan el DOM. Eso permite
-renderizar el sitio en Node y validarlo con `npm run check` sin navegador.
-
-### Assets y el build
-
-Vite procesa (y hashea) solo lo que se importa desde `main.js`. Las imágenes
-que van en strings de HTML y los PDFs **no** los ve, y por eso
-`scripts/copy-assets.js` los copia al `dist/` después del build.
-→ Si añades una carpeta que deba llegar a producción, decláralo ahí.
-
-### Deploy
-
-`git push origin main` → Actions → `npm ci && npm run build` → `dist/`
-publicado en `gh-pages`. ~2 minutos. Ver skill `desplegar`.
-
-## Reglas del proyecto
-
-1. **Contenido en `src/data/`, presentación en `src/components/`.** Ningún
-   texto del cliente dentro de un componente.
-2. **Ningún color, tamaño de letra ni duración literal fuera de
-   `src/styles/tokens.css`.** Los colores derivados salen con `color-mix()` y
-   se recalculan solos al cambiar de paleta; los tamaños se eligen por PAPEL
-   entre los diez pasos de la escala (`--txt-*`); el movimiento sale de
-   `--rapido` / `--medio` / `--lento` y de las tres curvas. Lo comprueban los
-   puntos 8, 9 y 10 de `npm run check`, porque las tres reglas ya se rompieron
-   una vez cuando solo estaban escritas.
-3. **`responsive.css` se importa el último** en `main.js`: sus overrides ganan
-   por orden de cascada, sin `!important`.
-4. **Rejillas, no carruseles.** Si el contenido no cabe, se filtra. (Las
-   diapositivas de escritorio no rompen esto: pasan SECCIONES enteras; dentro
-   de cada una, el contenido sigue en rejilla y a la vista.)
-5. **`npm run check` antes de cualquier push.** Va dentro de `npm run build`,
-   así que un fallo hace fallar el deploy en vez de llegar a producción.
-6. **Ninguna credencial en el proyecto.** GitHub Pages sirve todo en claro.
-7. **Los documentos del cliente van en `tools/`**, que está en el
-   `.gitignore`. Publicar uno es una decisión explícita: se copia a
-   `assets/docs/` y se declara en `copy-assets.js`.
-8. **Nombres de archivo exactos.** GitHub Pages distingue mayúsculas y
-   Windows no. Copia el nombre con `ls`, no de memoria.
-9. **Los ids de sección no se cambian** una vez publicados: van en la URL y
-   se comparten como enlaces.
-10. **Todo `:hover` va dentro de `@media (hover: hover)`.** En pantalla táctil
-    el hover se aplica al tocar y se queda pegado hasta el toque siguiente. Lo
-    que responde al dedo es `:active`, fuera del bloque.
-11. **Lo pulsable mide 44px** (`--toque-min`) en `@media (pointer: coarse)`, y
-    los campos del formulario 16px como mínimo: por debajo, Safari de iOS hace
-    zoom al enfocarlos y no lo deshace.
-12. **Se anima `transform` y `opacity`.** Lo demás obliga al navegador a
-    recalcular la maqueta en cada fotograma.
-
-## Convenciones
-
-- **Idioma:** todo en español — comentarios, commits, documentación, UI.
-- **Comentarios:** explican *por qué*, no *qué*.
-- **Commits:** una línea, en español, con el qué concreto.
+El hub enlaza a páginas de aquí: si una cambia junto con el hub, este sitio se
+publica primero.
 
 ## Herramientas
 
-- **No hay navegador automatizado.** Lo verificable es `npm run check`,
-  `npm run build` y códigos HTTP sobre `npm run preview`. La revisión
-  **visual** la hace el usuario: si no la hiciste, dilo en vez de darla por
-  buena.
-- **ImageMagick 7** en `C:\Program Files\ImageMagick-7.1.2-Q16-HDRI` (no
-  siempre en el PATH). Ver skill `optimizar-imagenes`.
+- La revisión **visual** la hace Jesús. Playwright sirve para medir y capturar
+  contra `npm run preview`, con el script fuera del repo; no reemplaza su visto
+  bueno.
+- **Al probar un formulario se intercepta `formsubmit.co`**: envía de verdad.
+- **ImageMagick 7** en `C:\Program Files\ImageMagick-7.1.2-Q16-HDRI` (skill
+  `optimizar-imagenes`).
 - Red con proxy: si `npm install` falla por SSL,
   `npm config set strict-ssl false`.

@@ -94,7 +94,7 @@ invalida el sitio:
 - ⛔ **Ni una frase del texto de las normas.** Todo parafraseado. Citar número
   y título de cláusula sí es legítimo.
 - ⛔ **El empleador no existe en este sitio**: ni nombre, ni caso de éxito, ni
-  sus certificaciones, ni sus documentos. Sí se puede decir, sin nombrarla,
+  sus certificaciones, ni sus documentos. Sí se puede decir, sin nombrarlo,
   «gestiono a diario un sistema integrado multinorma» y «he preparado y vivido
   auditorías de vigilancia y recertificación».
 - ⛔ **Ninguna promesa de plazo ni de resultado.** Nada de «certifícate en 90 días».

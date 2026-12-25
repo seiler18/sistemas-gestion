@@ -1,0 +1,14 @@
+/* El orden importa: lo del núcleo primero, lo de este sitio después. */
+@import '../nucleo/tokens.css';
+@import '../nucleo/base.css';
+@import '../nucleo/piezas.css';
+@import '../nucleo/armazon.css';
+@import '../nucleo/escenario.css' screen;
+@import '../nucleo/portada.css';
+@import '../nucleo/dibujo.css';
+@import '../nucleo/hojas.css';
+@import './integrador.css';
+@import './servicios.css';
+@import './secciones.css';
+@import './paginas.css';
+@import '../nucleo/impresion.css';

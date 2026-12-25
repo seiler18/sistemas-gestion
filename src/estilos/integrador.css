@@ -1,0 +1,349 @@
+/* ============================================================
+   INTEGRADOR — la planta de la portada y sus controles
+   ============================================================ */
+
+:root {
+  --vez:       var(--plano-acento);
+  --secciones: color-mix(in oklab, var(--plano-acento) 45%, var(--plano-2));
+  --aparte:    var(--plano-calido);
+}
+
+.portada--planta .portada-texto {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding-block: 1rem 2.5rem;
+}
+
+/* «ordenado y listo» cabe en la columna: cuatro renglones y no seis. */
+.portada--planta h1 {
+  max-width: none;
+}
+
+@media (min-width: 992px) {
+  .portada--planta .portada-mensaje {
+    container-type: inline-size;
+  }
+
+  .portada--planta h1 {
+    font-size: min(11.6cqi, var(--txt-t1));
+  }
+}
+
+.integrador {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+/* ----------------------- LA PLANTA ----------------------- */
+
+.planta {
+  position: relative;
+  width: 100%;
+}
+
+.planta-svg {
+  width: 100%;
+  max-height: calc(100svh - 21rem);
+  overflow: visible;
+}
+
+.losa {
+  fill: var(--plano-hondo);
+  stroke: var(--plano-linea);
+  stroke-width: 1.25;
+}
+
+.losa-2 {
+  fill: var(--plano-2);
+}
+
+.cara {
+  stroke: var(--plano);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  transition:
+    fill var(--lento) var(--curva-suave),
+    stroke var(--lento) var(--curva-suave);
+  transition-delay: calc(var(--d, 0) * 24ms);
+}
+
+.bloque {
+  --tono: var(--plano-2);
+}
+
+.bloque[data-estado='vez'] {
+  --tono: var(--vez);
+}
+
+.bloque[data-estado='secciones'] {
+  --tono: var(--secciones);
+}
+
+.bloque[data-estado='aparte'] {
+  --tono: color-mix(in oklab, var(--aparte) 78%, var(--plano));
+}
+
+.bloque .cara-0 {
+  fill: color-mix(in oklab, var(--tono) 62%, var(--plano-hondo));
+}
+
+.bloque .cara-1 {
+  fill: color-mix(in oklab, var(--tono) 42%, var(--plano-hondo));
+}
+
+.bloque .cara-2 {
+  fill: var(--tono);
+}
+
+.bloque > g {
+  transition:
+    transform var(--lento) var(--curva-salida),
+    opacity var(--lento) var(--curva-suave);
+  transition-delay: calc(var(--d) * 24ms);
+}
+
+/* Lo que se hace una vez sube: es lo que sostiene a varias normas. */
+.bloque[data-estado='vez'] > g {
+  transform: translateY(-10px);
+}
+
+.bloque[data-estado='secciones'] > g {
+  transform: translateY(-5px);
+}
+
+.bloque[data-estado='fuera'] > g {
+  opacity: 0.32;
+}
+
+.bloque.senalado > g {
+  transform: translateY(-20px);
+  transition-duration: var(--medio);
+  transition-delay: 0s;
+}
+
+.zapata {
+  fill: var(--plano-hondo);
+  stroke: var(--plano-linea);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.torre {
+  transition: transform var(--trazo) var(--curva-salida);
+}
+
+.torre.fuera {
+  transform: translateY(calc(var(--alto) + 12px));
+}
+
+.torre .cara-0 {
+  fill: var(--plano-2);
+  stroke: var(--plano-trazo);
+}
+
+.torre .cara-1 {
+  fill: var(--plano);
+  stroke: var(--plano-trazo);
+}
+
+.torre .cara-2 {
+  fill: color-mix(in oklab, var(--plano-trazo) 34%, var(--plano-2));
+  stroke: var(--plano-trazo);
+}
+
+.torre text {
+  --letra-torre: 1.6rem; /* se reparte con el dibujo, no con la página */
+  font-family: var(--fuente-rotulo);
+  font-size: var(--letra-torre);
+  letter-spacing: var(--tracking-rotulo);
+  fill: var(--plano-texto);
+}
+
+.planta-tema {
+  min-height: 1.5em;
+  font-family: var(--fuente-rotulo);
+  font-size: var(--txt-ui);
+  letter-spacing: var(--tracking-rotulo);
+  text-align: center;
+  color: var(--texto-tenue);
+}
+
+/* ----------------------- ELEGIR NORMAS ----------------------- */
+
+.elegir {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.4rem;
+  width: 100%;
+  max-width: 44rem;
+}
+
+.elegir-norma {
+  position: relative;
+  display: grid;
+}
+
+/* La casilla cubre su ficha, transparente: el foco y el toque caen donde se ve. */
+.elegir-norma input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.elegir-norma span {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.1rem;
+  min-height: 3.1rem;
+  padding: 0.35rem 0.25rem;
+  line-height: 1.15;
+  text-align: center;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio-sm);
+  opacity: 0.72;
+  transition:
+    background-color var(--medio) var(--curva-suave),
+    border-color var(--medio) var(--curva-suave),
+    opacity var(--medio) var(--curva-suave);
+}
+
+.elegir-norma strong {
+  font-size: var(--txt-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.elegir-norma small {
+  font-size: var(--txt-barra);
+  font-stretch: 88%;
+  color: var(--texto-tenue);
+}
+
+.elegir-norma input:checked + span {
+  background: var(--lavado-acento);
+  border-color: var(--acento-vivo);
+  box-shadow: inset 0 3px 0 var(--acento-vivo);
+  opacity: 1;
+}
+
+.elegir-norma input:focus-visible + span {
+  outline: 3px solid var(--acento-vivo);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .elegir-norma input:hover + span {
+    border-color: var(--acento-vivo);
+    opacity: 1;
+  }
+}
+
+.integrador-resumen {
+  font-size: var(--txt-t4);
+  line-height: 1.35;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.integrador-resumen strong:last-of-type:not(:first-of-type) {
+  color: var(--acento);
+}
+
+.integrador-cuenta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.4rem;
+  font-size: var(--txt-micro);
+  color: var(--texto-tenue);
+}
+
+.integrador-cuenta li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.integrador-cuenta li::before {
+  content: '';
+  align-self: center;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--muestra);
+  border-radius: 2px;
+}
+
+.integrador-cuenta b {
+  min-width: 1.3em;
+  color: var(--texto-fuerte);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.muestra-vez {
+  --muestra: var(--vez);
+}
+
+.muestra-secciones {
+  --muestra: var(--secciones);
+}
+
+.muestra-aparte {
+  --muestra: var(--aparte);
+}
+
+/* ----------------------- ENTRADA -----------------------
+   Primero el cimiento, después los bloques y al final las torres. */
+
+.con-js .bloque {
+  animation: bloque-llega var(--lento) var(--curva-salida) calc(200ms + var(--d) * 45ms) backwards;
+}
+
+.con-js .torre {
+  animation: torre-sube var(--trazo) var(--curva-salida) calc(500ms + var(--i) * 110ms) backwards;
+}
+
+.con-js .portada .integrador > :not(.planta) {
+  animation: portada-sube var(--lento) var(--curva-salida) var(--lento) backwards;
+}
+
+@keyframes bloque-llega {
+  from {
+    opacity: 0;
+    transform: translateY(-46px);
+  }
+}
+
+@keyframes torre-sube {
+  from {
+    transform: translateY(calc(var(--alto) + 12px));
+  }
+}
+
+/* ----------------------- PANTALLAS ----------------------- */
+
+@media (max-width: 991.98px) {
+  .portada--planta .portada-texto {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 2rem;
+  }
+
+  .planta-svg {
+    max-height: none;
+  }
+
+  .planta {
+    max-width: 34rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .elegir {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

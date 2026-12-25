@@ -1,65 +1,30 @@
 /* ============================================================
-   QUIÉN ESTÁ DETRÁS
+   QUIÉN SOY
 
-   LO QUE NO PUEDE APARECER AQUÍ, NUNCA: el nombre del empleador, sus
-   certificaciones, su organismo certificador, sus clientes o cualquier
-   hallazgo de sus auditorías. Hay un acuerdo de confidencialidad vigente y
-   protege la INFORMACIÓN de la empresa, no las habilidades de Jesús.
+   NO PUEDE APARECER AQUÍ: el nombre del empleador, sus certificaciones, su
+   organismo certificador, sus clientes ni un hallazgo. «Gestiono a diario un
+   sistema integrado» es una habilidad y se puede decir; «en tal empresa
+   logramos X» es información de la empresa y no.
 
-   La frontera operativa: «gestiono a diario un sistema integrado multinorma»
-   y «he preparado y vivido auditorías de vigilancia y recertificación» son
-   habilidades y se pueden decir. «En [empresa] logramos X» es información y
-   no se puede, ni cambiándole el nombre.
-
-   TÍTULO CORRECTO Y ÚNICO: «auditor interno». No líder, no externo, no
-   acreditado — eso exige una certificación Lead Auditor que no está.
+   TÍTULO ÚNICO: «auditor interno». No líder, no externo, no acreditado.
+   Los cursos salen de los certificados publicados en el currículum.
    ============================================================ */
 
 export const quien = {
-  id: 'quien',
-  eyebrow: 'Quién está detrás',
-  titulo: 'Jesús Seiler',
-  subtitulo: 'Auditor interno en ISO 9001, 14001, 45001, 27001, 22301 y 20000-1.',
-
-  cuerpo: `
-    <p>No estudié las normas para venderlas: las opero. Gestiono a diario un
-    sistema integrado de gestión multinorma, y he preparado y vivido
-    auditorías de vigilancia y de recertificación ante un organismo
-    certificador internacional. Sé qué preguntan, en qué orden y qué respuesta
-    los deja tranquilos.</p>
-
-    <p>Mi recorrido es poco común y por eso sirve: ingeniero civil reconvertido
-    a tecnología, analista de sistemas, desarrollo en Java y JavaScript,
-    automatización con RPA y tableros en Power BI. Esa mezcla es la que permite
-    los dos extremos de esta página — mucha gente entiende de normas y mucha
-    gente entiende de plataformas, pero casi nadie hace las dos cosas.</p>
-
-    <p>Donde más aporto es en la <strong>gestión documental</strong>. Hay
-    empresas que contratan a una consultora solo para ordenar sus documentos
-    de cara a la auditoría, y suele salir un repositorio que funciona el día
-    de la revisión y se degrada a los tres meses. Lo que dejo montado está
-    pensado para que siga en pie en la auditoría de vigilancia del año
-    siguiente, operado por su gente y no por mí.</p>
-
-    <p>Vivo en Puerto Montt y trabajo con empresas de Chile y del resto de
-    Latinoamérica. Escribo y trabajo en español; también manejo inglés a nivel
-    C1, que es lo que hace falta cuando la casa matriz pregunta.</p>
-  `,
-
-  imagen: null,
-
-  destacados: [
-    {
-      icon: 'fa-solid fa-certificate',
-      titulo: 'Los certificados, a la vista',
-      texto:
-        'Los cursos de auditor interno que respaldan las seis normas se los muestro si me los pide. En este rubro quien no puede mostrarlos no debería estar ofreciendo el servicio.',
-    },
-    {
-      icon: 'fa-solid fa-comments',
-      titulo: 'Sin discurso de ventas',
-      texto:
-        'Si lo que necesita es una consultora con equipo en terreno, se lo voy a decir en la primera conversación. Cobrar por un encargo que no puedo sostener me sale más caro que perderlo.',
-    },
+  rotulo: 'Quién está detrás',
+  titulo: 'Opero estas normas a diario',
+  parrafos: [
+    'Soy Jesús Seiler. Gestiono un sistema integrado de gestión multinorma y he preparado y vivido auditorías de vigilancia y de recertificación.',
+    'Además desarrollo software. Por eso el sistema que dejo no es solo una carpeta ordenada: también puede avisar, calcular y registrar por su cuenta.',
   ],
+  // El título va con su país: es venezolano.
+  pie: [['Auditor interno', 'en 6 normas ISO'], ['Ingeniero civil,', 'U. del Zulia, Venezuela']],
+  tituloCursos: 'Cursos de auditor interno',
+  cursos: [
+    { normas: 'ISO/IEC 27001:2022', tema: 'Seguridad de la información', horas: 16, fecha: 'septiembre de 2025' },
+    { normas: 'ISO 9001 · 14001 · 45001', tema: 'Sistemas integrados', horas: 16, fecha: 'diciembre de 2025' },
+    { normas: 'ISO/IEC 20000-1:2018', tema: 'Servicios de TI', horas: 40, fecha: 'mayo de 2026' },
+    { normas: 'ISO 22301:2019', tema: 'Continuidad del negocio', horas: 40, fecha: 'mayo de 2026' },
+  ],
+  enlace: { label: 'Ver los certificados', href: 'https://seiler18.github.io/Curriculo/#Certificados', icono: 'award' },
 }

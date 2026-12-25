@@ -1,46 +1,45 @@
 /* ============================================================
    IDENTIDAD DEL SITIO
 
-   Todo lo que se repite en más de un sitio (cabecera, pie, meta tags del
-   index.html) vive aquí para no tenerlo escrito en cuatro archivos.
-
-   OJO: el <h1> de la portada es el lema, no el nombre. El nombre ya está en la
-   barra superior y repetirlo en el centro sobraba.
+   Vende un servicio a quien decide en una empresa. Lo que se puede decir y lo
+   que no está en `../organizador-iso/contexto/limites_legales.md`; se lee antes
+   de tocar un texto.
    ============================================================ */
 
+const AGENDA = 'https://seiler18.github.io/?motivo=iso#agenda'
+
 export const site = {
-  nombre: 'Jesús Seiler',
-  nombreCorto: 'J. Seiler',
-  lema: 'Tu sistema de gestión, ordenado y listo para auditar',
-  descripcion:
-    'Diagnóstico de brechas, preparación para la certificación e integración multinorma ISO en Chile. Auditor interno en 9001, 14001, 45001, 27001, 22301 y 20000-1.',
+  lamina: 'iso',
+  base: '/sistemas-gestion/', // la misma de vite.config.js; lo comprueba `npm run check`
   url: 'https://seiler18.github.io/sistemas-gestion/',
+  nombre: 'Sistemas de gestión ISO | Jesús Seiler',
+  persona: 'Jesús Seiler',
+  oficio: 'Sistemas de gestión ISO',
+  firma: 'Auditor interno en ISO 9001, 14001, 45001, 27001, 22301 y 20000-1.',
+  colorBarra: '#0a2b45',
 
-  armazon: 'topbar',
+  menu: [
+    { id: 'inicio', largo: 'Inicio', corto: 'Inicio', icono: 'house' },
+    { id: 'servicios', largo: 'Servicios', corto: 'Servicios', icono: 'layers' },
+    { id: 'normas', largo: 'Normas', corto: 'Normas', icono: 'shield-check' },
+    { id: 'recursos', largo: 'Recursos', corto: 'Recursos', icono: 'book-open' },
+    { id: 'quien', largo: 'Quién soy', corto: 'Quién soy', icono: 'user-round' },
+    { id: 'contacto', largo: 'Contacto', corto: 'Contacto', icono: 'send' },
+  ],
+  accion: { label: 'Agendar 20 minutos', href: AGENDA, icono: 'calendar-check' },
+  privacidad: 'https://seiler18.github.io/privacidad/',
 
-  /* La misma foto que lleva la topbar del CV (`YO.webp`, WebP de 200px).
-     Va una PERSONA y no un logotipo a propósito: lo que se vende aquí es el
-     criterio de alguien que opera sistemas de gestión, no una consultora.
-     Se recorta en círculo desde layout.css.
+  canales: [
+    { label: 'ichbinseiler@gmail.com', href: 'mailto:ichbinseiler@gmail.com', icono: 'mail' },
+    { label: 'WhatsApp', href: 'https://wa.me/56953292612', icono: 'whatsapp' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ichbinseiler/', icono: 'linkedin' },
+    { label: 'GitHub', href: 'https://github.com/seiler18', icono: 'github' },
+  ],
+  cajetin: [
+    ['Obra', 'Sistemas de gestión'],
+    ['Ubicación', 'Puerto Montt, Chile'],
+  ],
 
-     El favicon sí es el logotipo («Jesu Program»), igual que en las páginas
-     estáticas del CV: una cara a 16px no se distingue, una marca sí.
-
-     El monograma se conserva como respaldo: si el archivo falta, shell.js
-     cae en él en vez de dejar un hueco. */
-  logo: 'assets/img/avatar.webp',
-  monograma: 'JS',
-
-  idioma: 'es',
+  imagen: { src: '/assets/img/og.jpg', alt: 'Sistemas de gestión ISO: seis normas sobre un mismo cimiento' },
+  origenes: { conectar: ['https://formsubmit.co'], formularios: ['https://formsubmit.co'] },
 }
-
-/* Redes del pie. LinkedIn es el canal principal para este público: el
-   comprador B2B de sistemas de gestión está ahí y no en otra parte. */
-export const redes = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ichbinseiler/', icon: 'fa-brands fa-linkedin' },
-  { label: 'GitHub', href: 'https://github.com/seiler18', icon: 'fa-brands fa-github' },
-]
-
-/* Sin descargas por ahora. El lead magnet («Checklist de auditoría interna»)
-   entra aquí cuando exista: es el producto #1 del catálogo. */
-export const descargas = []
